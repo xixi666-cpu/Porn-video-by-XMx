@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>奥本海默 - 电影详情 | UniShow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { primary: '#1677ff' } } } }</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gray-50 text-gray-900 antialiased">
+
+  <header class="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-4">
+        <a href="index.html" class="flex items-center gap-2 shrink-0">
+          <span class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center"><svg class="w-4 h-4 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>
+          <span class="text-xl font-bold text-primary">UniShow</span>
+        </a>
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <a href="index.html" class="text-primary">Movies</a>
+          <a href="movie-detail.html" class="text-gray-600 hover:text-primary">Cinemas</a>
+          <a href="player.html" class="text-gray-600 hover:text-primary">Online</a>
+          <a href="checkout.html" class="text-gray-600 hover:text-primary">Schedule</a>
+        </nav>
+        <div class="flex-1 max-w-md hidden lg:block">
+          <div class="relative">
+            <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            <input type="search" placeholder="Search campus movies, events..." class="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-100 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-primary/20">
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <button class="p-2 text-gray-500 hover:text-primary relative"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg><span class="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full"></span></button>
+          <a href="login.html"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop" alt="" class="w-9 h-9 rounded-full object-cover ring-2 ring-white"><span class="sr-only">登录</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid lg:grid-cols-12 gap-8">
+        <!-- Left column -->
+        <div class="lg:col-span-8 space-y-8">
+          <div class="relative aspect-video rounded-2xl overflow-hidden bg-black group">
+            <img src="https://images.unsplash.com/photo-1536440136628-849c177e76a1?w=1200&q=80" alt="预告片" class="w-full h-full object-cover opacity-90">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <button class="w-16 h-16 rounded-full bg-white/20 backdrop-blur border border-white/40 flex items-center justify-center hover:scale-110 transition">
+                <svg class="w-8 h-8 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </button>
+            </div>
+            <div class="absolute bottom-4 left-4 flex gap-2">
+              <span class="px-2 py-1 bg-primary text-white text-xs font-medium rounded">HD 4K</span>
+              <span class="px-2 py-1 bg-black/50 text-white text-xs rounded backdrop-blur">Official Trailer</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-start justify-between gap-4">
+              <h1 class="text-2xl md:text-3xl font-bold">奥本海默 <span class="text-gray-400 font-normal text-xl">(Oppenheimer)</span></h1>
+              <div class="flex gap-2 shrink-0">
+                <button class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:text-primary hover:border-primary transition" aria-label="分享"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg></button>
+                <button class="w-10 h-10 rounded-full border border-gray-200 flex items-center justify-center text-gray-500 hover:text-red-500 hover:border-red-200 transition" aria-label="收藏"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 mt-3 text-sm text-gray-600">
+              <span class="flex items-center gap-1 font-medium text-gray-900"><svg class="w-4 h-4 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg> 8.8</span>
+              <span>180分钟</span>
+              <span>英语 (中文字幕)</span>
+            </div>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">传记</span>
+              <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">历史</span>
+              <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">剧情</span>
+              <span class="px-3 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">IMAX</span>
+            </div>
+          </div>
+
+          <section>
+            <h2 class="text-lg font-bold mb-3">剧情简介</h2>
+            <p class="text-gray-600 text-sm leading-relaxed">影片聚焦“原子弹之父”罗伯特·奥本海默在二战期间领导曼哈顿计划研制原子弹的经历，以及他在战后因政治立场而遭受的听证会审判。诺兰以非线性叙事串联科学、政治与人性，呈现20世纪最具争议的科学巨匠之一。</p>
+          </section>
+
+          <section>
+            <h2 class="text-lg font-bold mb-4">主创团队</h2>
+            <div class="flex gap-6 overflow-x-auto pb-2">
+              <div class="text-center shrink-0">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop" class="w-16 h-16 rounded-full object-cover mx-auto" alt="">
+                <p class="text-sm font-medium mt-2">Christopher Nolan</p>
+                <p class="text-xs text-gray-400">导演</p>
+              </div>
+              <div class="text-center shrink-0">
+                <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop" class="w-16 h-16 rounded-full object-cover mx-auto" alt="">
+                <p class="text-sm font-medium mt-2">Cillian Murphy</p>
+                <p class="text-xs text-gray-400">饰 奥本海默</p>
+              </div>
+              <div class="text-center shrink-0">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&h=120&fit=crop" class="w-16 h-16 rounded-full object-cover mx-auto" alt="">
+                <p class="text-sm font-medium mt-2">Emily Blunt</p>
+                <p class="text-xs text-gray-400">饰 Kitty</p>
+              </div>
+              <div class="text-center shrink-0">
+                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&h=120&fit=crop" class="w-16 h-16 rounded-full object-cover mx-auto" alt="">
+                <p class="text-sm font-medium mt-2">Robert Downey Jr.</p>
+                <p class="text-xs text-gray-400">饰 Strauss</p>
+              </div>
+              <div class="text-center shrink-0">
+                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=120&h=120&fit=crop" class="w-16 h-16 rounded-full object-cover mx-auto" alt="">
+                <p class="text-sm font-medium mt-2">Matt Damon</p>
+                <p class="text-xs text-gray-400">饰 Groves</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="bg-white rounded-xl border border-gray-100 p-5">
+            <button id="notice-toggle" class="w-full flex items-center justify-between text-left">
+              <h2 class="text-lg font-bold">观影提示与须知</h2>
+              <svg class="chevron w-5 h-5 text-gray-400 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+            <ul id="notice-body" class="mt-4 space-y-2 text-sm text-gray-600 list-disc list-inside">
+              <li>入场需出示有效学生证，仅限校内师生购票</li>
+              <li>禁止携带外部食品及饮料入场</li>
+              <li>请提前15分钟到场，开场后禁止入场</li>
+              <li>IMAX厅请佩戴3D眼镜（现场免费提供）</li>
+            </ul>
+          </section>
+
+          <section>
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-lg font-bold">学生点评 <span class="text-gray-400 font-normal">(1,248)</span></h2>
+              <a href="#" class="text-sm text-primary font-medium hover:underline">查看全部</a>
+            </div>
+            <div class="space-y-4">
+              <div class="bg-white rounded-xl border border-gray-100 p-5">
+                <div class="flex gap-3">
+                  <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=80&h=80&fit=crop" class="w-10 h-10 rounded-full object-cover" alt="">
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between">
+                      <div><span class="font-medium text-sm">计科系 · 王同学</span>
+                        <div class="flex text-yellow-400 text-xs mt-0.5">★★★★☆</div></div>
+                      <span class="text-xs text-gray-400">3 days ago</span>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2">诺兰的叙事节奏一如既往地稳，三小时完全不觉得冗长。校园IMAX厅的音效太震撼了，强烈推荐物理系同学来看！</p>
+                    <div class="flex gap-4 mt-3 text-xs text-gray-400">
+                      <button class="flex items-center gap-1 hover:text-primary"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/></svg> 86</button>
+                      <button class="flex items-center gap-1 hover:text-primary"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg> 12</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl border border-gray-100 p-5">
+                <div class="flex gap-3">
+                  <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" class="w-10 h-10 rounded-full object-cover" alt="">
+                  <div class="flex-1">
+                    <div class="flex items-center justify-between">
+                      <div><span class="font-medium text-sm">文学院 · 李同学</span>
+                        <div class="flex text-yellow-400 text-xs mt-0.5">★★★★★</div></div>
+                      <span class="text-xs text-gray-400">5 days ago</span>
+                    </div>
+                    <p class="text-sm text-gray-600 mt-2">墨菲的表演无可挑剔，黑白与彩色画面的切换极具冲击力。UniShow的学生票价太香了！</p>
+                    <div class="flex gap-4 mt-3 text-xs text-gray-400">
+                      <button class="flex items-center gap-1 hover:text-primary"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"/></svg> 124</button>
+                      <button class="flex items-center gap-1 hover:text-primary"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg> 28</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Right sidebar -->
+        <div class="lg:col-span-4 space-y-6">
+          <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 sticky top-24">
+            <div class="flex items-baseline gap-2 mb-1">
+              <span class="text-3xl font-bold text-primary">¥25.00</span>
+              <span class="text-xs bg-blue-50 text-primary px-2 py-0.5 rounded font-medium">学生专享特惠</span>
+            </div>
+
+            <p class="text-sm text-gray-500 mb-4">选择场次</p>
+            <div class="flex gap-2 mb-4" data-toggle-group="dates">
+              <button data-toggle-item="fri" class="toggle-active flex-1 py-2 text-xs font-medium rounded-lg border border-gray-200 bg-primary text-white" aria-pressed="true">周五<br>10-25</button>
+              <button data-toggle-item="sat" class="flex-1 py-2 text-xs font-medium rounded-lg border border-gray-200 text-gray-600 hover:border-primary" aria-pressed="false">周六<br>10-26</button>
+              <button data-toggle-item="sun" class="flex-1 py-2 text-xs font-medium rounded-lg border border-gray-200 text-gray-600 hover:border-primary" aria-pressed="false">周日<br>10-27</button>
+              <button data-toggle-item="mon" class="flex-1 py-2 text-xs font-medium rounded-lg border border-gray-200 text-gray-600 hover:border-primary" aria-pressed="false">周一<br>10-28</button>
+            </div>
+
+            <p class="text-sm text-gray-600 mb-3 flex items-center gap-1">
+              <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              大学生活动中心 · 大礼堂
+            </p>
+
+            <div class="grid grid-cols-2 gap-2 mb-5" data-toggle-group="times">
+              <button data-toggle-item="t1" class="py-2 text-sm rounded-lg border border-gray-200 text-gray-600 hover:border-primary">14:00</button>
+              <button data-toggle-item="t2" class="py-2 text-sm rounded-lg border border-gray-200 text-gray-600 hover:border-primary">16:30</button>
+              <button data-toggle-item="t3" class="toggle-active py-2 text-sm rounded-lg border bg-primary text-white" aria-pressed="true">19:00</button>
+              <button data-toggle-item="t4" class="py-2 text-sm rounded-lg border border-gray-200 text-gray-600 hover:border-primary">21:15</button>
+            </div>
+
+            <p class="text-xs text-gray-500 text-center mb-2">银幕</p>
+            <div class="h-1 bg-gray-200 rounded-full mb-4 mx-8"></div>
+            <div id="seat-map" class="flex flex-col items-center gap-1.5 mb-3 max-h-40 overflow-y-auto"></div>
+            <div class="flex justify-center gap-4 text-xs text-gray-500 mb-4">
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-gray-200 border border-gray-300"></span> 可选</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-gray-400"></span> 已售</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-full bg-primary"></span> 已选</span>
+            </div>
+            <p id="selected-seats-text" class="text-xs text-center text-gray-500 mb-3">已选 7排12号、7排13号</p>
+
+            <button id="confirm-booking" class="w-full py-3 bg-primary text-white font-semibold rounded-xl hover:bg-primary-dark transition">立即确认订票</button>
+            <a href="player.html" class="flex items-center justify-center gap-2 mt-3 text-sm text-primary hover:underline">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              在线观看 (¥9.9)
+            </a>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-gray-100 p-5">
+            <h3 class="font-bold mb-4">相似影片推荐</h3>
+            <div class="space-y-3">
+              <a href="index.html" class="flex items-center gap-3 group">
+                <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=80&h=120&fit=crop" class="w-12 h-16 rounded-lg object-cover" alt="">
+                <div class="flex-1 min-w-0"><p class="font-medium text-sm group-hover:text-primary">星际穿越</p><p class="text-xs text-gray-400">科幻 · ★ 9.4</p></div>
+                <svg class="w-4 h-4 text-gray-300 group-hover:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </a>
+              <a href="movie-detail.html" class="flex items-center gap-3 group">
+                <img src="https://images.unsplash.com/photo-1509347527870-ac4aac7ac683?w=80&h=120&fit=crop" class="w-12 h-16 rounded-lg object-cover" alt="">
+                <div class="flex-1 min-w-0"><p class="font-medium text-sm group-hover:text-primary">敦刻尔克</p><p class="text-xs text-gray-400">战争 · ★ 8.6</p></div>
+                <svg class="w-4 h-4 text-gray-300 group-hover:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </a>
+              <a href="player.html" class="flex items-center gap-3 group">
+                <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=80&h=120&fit=crop" class="w-12 h-16 rounded-lg object-cover" alt="">
+                <div class="flex-1 min-w-0"><p class="font-medium text-sm group-hover:text-primary">盗梦空间</p><p class="text-xs text-gray-400">科幻 · ★ 9.3</p></div>
+                <svg class="w-4 h-4 text-gray-300 group-hover:text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-gray-50 border-t border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid md:grid-cols-4 gap-8 text-sm">
+        <div><a href="index.html" class="flex items-center gap-2 font-bold text-primary mb-2"><span class="w-7 h-7 rounded-lg bg-primary flex items-center justify-center"><svg class="w-3.5 h-3.5 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>UniShow</a><p class="text-gray-500 text-xs">Campus cinema bookings made simple.</p></div>
+        <div><h4 class="font-semibold mb-2">Platform</h4><ul class="space-y-1 text-gray-500"><li><a href="index.html" class="hover:text-primary">Browse Movies</a></li><li><a href="movie-detail.html" class="hover:text-primary">On-Campus Screenings</a></li></ul></div>
+        <div><h4 class="font-semibold mb-2">University Info</h4><ul class="space-y-1 text-gray-500"><li><a href="#" class="hover:text-primary">Campus Portal</a></li><li><a href="#" class="hover:text-primary">Privacy Policy</a></li></ul></div>
+        <div><h4 class="font-semibold mb-2">Connect With Us</h4><div class="flex gap-2 text-gray-400"><a href="#" class="hover:text-primary">IG</a><a href="#" class="hover:text-primary">X</a><a href="#" class="hover:text-primary">YT</a></div></div>
+      </div>
+      <div class="border-t border-gray-200 mt-8 pt-4 flex justify-between text-xs text-gray-500">
+        <p>© 2024 UniShow Campus Entertainment.</p>
+        <div class="flex gap-3"><span>Student ID Verification Active</span><a href="#" class="hover:text-primary">Terms & Privacy</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const sold = new Set(['3-5','3-6','4-5','5-8','6-3']);
+    const preselected = new Set(['7-12','7-13']);
+    const map = document.getElementById('seat-map');
+    for (let r = 1; r <= 8; r++) {
+      const row = document.createElement('div');
+      row.className = 'flex gap-1.5 justify-center';
+      for (let c = 1; c <= 12; c++) {
+        const id = `${r}-${c}`;
+        const seat = document.createElement('button');
+        seat.className = 'seat';
+        seat.dataset.seat = id;
+        if (sold.has(id)) seat.classList.add('seat-sold');
+        else if (preselected.has(id)) seat.classList.add('seat-selected');
+        else seat.classList.add('seat-available');
+        row.appendChild(seat);
+      }
+      map.appendChild(row);
+    }
+  </script>
+  <script src="js/app.js"></script>
+</body>
+</html>

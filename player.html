@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线播放 - UniShow</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { primary: '#1677ff' } } } }</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-gray-900 text-gray-900 antialiased overflow-hidden h-screen">
+
+  <div class="flex h-screen">
+    <!-- Video area -->
+    <div class="flex-1 flex flex-col bg-zinc-900 relative min-w-0">
+      <div class="flex items-center justify-between px-4 py-3 bg-black/40">
+        <a href="index.html" class="flex items-center gap-2 text-white/90 hover:text-white text-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+          返回首页
+        </a>
+        <h1 class="text-white font-medium text-sm truncate mx-4">星际穿越：校园特别重映版</h1>
+        <a href="login.html" class="text-white/80 hover:text-white text-sm">登录</a>
+      </div>
+
+      <div class="flex-1 flex items-center justify-center p-6 relative">
+        <div class="w-full max-w-5xl aspect-video bg-zinc-800 rounded-2xl overflow-hidden relative flex items-center justify-center">
+          <img src="https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1600&q=80" alt="播放中" class="absolute inset-0 w-full h-full object-cover opacity-40">
+          <div id="play-overlay" class="absolute inset-0 flex items-center justify-center bg-black/30 z-10">
+            <button id="main-play-btn" class="w-20 h-20 rounded-full bg-white/20 backdrop-blur border-2 border-white/50 flex items-center justify-center hover:scale-105 transition">
+              <svg class="w-10 h-10 text-white ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Resume toast -->
+        <div id="resume-toast" class="absolute bottom-8 left-8 max-w-sm bg-primary text-white rounded-xl shadow-lg p-4 flex items-start gap-3 z-20">
+          <div class="flex-1 text-sm">
+            <p>欢迎回来，Uni同学</p>
+            <p class="text-white/80 text-xs mt-0.5">检测到上次观看至 01:23:45，是否继续？</p>
+            <button id="jump-resume" class="mt-2 px-3 py-1 bg-white text-primary text-xs font-semibold rounded-lg hover:bg-blue-50 transition">立即跳转</button>
+          </div>
+          <button id="close-toast" class="text-white/70 hover:text-white p-1" aria-label="关闭">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <aside class="w-96 max-w-[40vw] bg-white flex flex-col border-l border-gray-100 shrink-0">
+      <div class="flex border-b border-gray-100">
+        <button data-tab="details" class="player-tab flex-1 py-4 text-sm font-medium text-gray-500 border-transparent flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          详情
+        </button>
+        <button data-tab="chapters" class="player-tab flex-1 py-4 text-sm font-medium text-gray-500 border-transparent flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+          章节
+        </button>
+        <button data-tab="comments" class="player-tab flex-1 py-4 text-sm font-medium text-primary border-primary flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+          评论
+        </button>
+      </div>
+
+      <div id="panel-details" class="player-panel hidden flex-1 overflow-y-auto p-5">
+        <h2 class="font-bold text-lg mb-2">星际穿越</h2>
+        <p class="text-sm text-gray-600 leading-relaxed">在地球末日来临之际，一群探险家穿越虫洞，寻找人类新家园。诺兰以硬核科幻与父女情感交织，打造影史经典。</p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <span class="text-xs bg-gray-100 px-2 py-1 rounded">科幻</span>
+          <span class="text-xs bg-gray-100 px-2 py-1 rounded">冒险</span>
+          <span class="text-xs bg-gray-100 px-2 py-1 rounded">★ 9.4</span>
+        </div>
+      </div>
+
+      <div id="panel-chapters" class="player-panel hidden flex-1 overflow-y-auto">
+        <div class="divide-y divide-gray-100">
+          <button class="w-full px-5 py-4 text-left hover:bg-gray-50 flex justify-between text-sm"><span>第一章 · 尘暴降临</span><span class="text-gray-400">00:00</span></button>
+          <button class="w-full px-5 py-4 text-left hover:bg-gray-50 flex justify-between text-sm bg-blue-50"><span class="text-primary font-medium">第二章 · 虫洞穿越</span><span class="text-primary">42:15</span></button>
+          <button class="w-full px-5 py-4 text-left hover:bg-gray-50 flex justify-between text-sm"><span>第三章 · 五维空间</span><span class="text-gray-400">1:28:00</span></button>
+          <button class="w-full px-5 py-4 text-left hover:bg-gray-50 flex justify-between text-sm"><span>第四章 · 归来</span><span class="text-gray-400">2:05:30</span></button>
+        </div>
+      </div>
+
+      <div id="panel-comments" class="player-panel flex-1 flex flex-col min-h-0">
+        <div class="px-5 py-4 flex items-center justify-between border-b border-gray-50">
+          <h2 class="font-bold">校园讨论区 <span class="text-gray-400 font-normal">(2.4k)</span></h2>
+          <button class="text-xs text-gray-500 flex items-center gap-1 hover:text-primary">
+            最新排序
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+        </div>
+
+        <div id="comment-list" class="flex-1 overflow-y-auto px-5">
+          <div class="py-4 border-b border-gray-100">
+            <div class="flex gap-3">
+              <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop" class="w-9 h-9 rounded-full object-cover" alt="">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-medium text-sm">张同学 <span class="text-gray-400 font-normal">(20223010)</span></span>
+                  <span class="text-xs text-gray-500 border border-gray-200 rounded px-1.5 py-0.5 shrink-0">01:53:10</span>
+                </div>
+                <p class="text-sm text-gray-700 mt-1">这一幕的视听效果真的震撼，汉斯·季默的配乐在宿舍戴耳机听完全是另一种体验！</p>
+                <span class="text-xs text-gray-400 mt-1 inline-block">12分钟前</span>
+              </div>
+            </div>
+          </div>
+          <div class="py-4 border-b border-gray-100">
+            <div class="flex gap-3">
+              <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop" class="w-9 h-9 rounded-full object-cover" alt="">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-medium text-sm">陈老师 <span class="text-gray-400 font-normal">(物理系)</span></span>
+                  <span class="text-xs text-gray-500 border border-gray-200 rounded px-1.5 py-0.5 shrink-0">00:42:15</span>
+                </div>
+                <p class="text-sm text-gray-700 mt-1">物理系的表示，虫洞可视化部分基本符合广义相对论的科普水准，推荐选修《天体物理导论》的同学观看。</p>
+                <span class="text-xs text-gray-400 mt-1 inline-block">28分钟前</span>
+              </div>
+            </div>
+          </div>
+          <div class="py-4 border-b border-gray-100">
+            <div class="flex gap-3">
+              <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop" class="w-9 h-9 rounded-full object-cover" alt="">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-medium text-sm">李同学 <span class="text-gray-400 font-normal">(20221088)</span></span>
+                  <span class="text-xs text-gray-500 border border-gray-200 rounded px-1.5 py-0.5 shrink-0">02:15:30</span>
+                </div>
+                <p class="text-sm text-gray-700 mt-1">结尾父女重逢直接泪目，UniShow 在线点播画质很稳，不卡！</p>
+                <span class="text-xs text-gray-400 mt-1 inline-block">1小时前</span>
+              </div>
+            </div>
+          </div>
+          <div class="py-4 border-b border-gray-100">
+            <div class="flex gap-3">
+              <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=80&h=80&fit=crop" class="w-9 h-9 rounded-full object-cover" alt="">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-medium text-sm">王同学 <span class="text-gray-400 font-normal">(20219876)</span></span>
+                  <span class="text-xs text-gray-500 border border-gray-200 rounded px-1.5 py-0.5 shrink-0">01:05:22</span>
+                </div>
+                <p class="text-sm text-gray-700 mt-1">有人一起明天去大礼堂二刷吗？校园票才25！</p>
+                <span class="text-xs text-gray-400 mt-1 inline-block">2小时前</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 border-t border-gray-100 bg-white">
+          <div class="flex items-center gap-2 bg-gray-50 rounded-xl px-4 py-2.5 border border-gray-100">
+            <input id="comment-input" type="text" placeholder="说点什么吧 (回车发送)..." class="flex-1 bg-transparent text-sm focus:outline-none">
+            <button id="send-comment" class="text-primary hover:text-primary-dark p-1" aria-label="发送">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+            </button>
+          </div>
+          <div class="flex justify-between items-center mt-2 text-xs text-gray-400">
+            <span>456 位同学正在同步观看</span>
+            <a href="#" class="text-primary hover:underline">关联时间点 00:42:15</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

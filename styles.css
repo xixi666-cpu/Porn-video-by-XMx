@@ -1,0 +1,41 @@
+/* UniShow custom styles */
+:root {
+  --primary: #1677ff;
+}
+
+.bg-primary { background-color: var(--primary); }
+.text-primary { color: var(--primary); }
+.border-primary { border-color: var(--primary); }
+.ring-primary { --tw-ring-color: var(--primary); }
+.hover\:bg-primary-dark:hover { background-color: #0958d9; }
+
+.toggle-active.bg-primary,
+.toggle-active {
+  background-color: var(--primary) !important;
+  color: #fff !important;
+  border-color: var(--primary) !important;
+}
+
+.seat {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+.seat:hover:not(.seat-sold) { transform: scale(1.2); }
+.seat-available { background: #e5e7eb; border: 1px solid #d1d5db; }
+.seat-sold { background: #9ca3af; cursor: not-allowed; }
+.seat-selected { background: var(--primary); border: 1px solid var(--primary); }
+
+.step-circle { transition: background 0.3s; }
+.step-active .step-label { color: var(--primary); font-weight: 600; }
+.step-done .step-circle { background: var(--primary); color: white; }
+
+.movie-card:hover { transform: translateY(-4px); }
+.movie-card { transition: transform 0.2s, box-shadow 0.2s; }
+
+.player-tab { border-bottom: 2px solid transparent; }
+
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; }
